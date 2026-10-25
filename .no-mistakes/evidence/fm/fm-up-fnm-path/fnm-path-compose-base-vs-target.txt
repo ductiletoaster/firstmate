@@ -1,0 +1,19 @@
+### base (abb8194) fnm-only home, FNM_DIR/XDG_DATA_HOME set to decoy
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node: NOT FOUND
+### base, with host Linux Homebrew filtered out (isolates fnm slot)
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node: NOT FOUND
+
+### target (3ec9bcf) fnm-only home, FNM_DIR/XDG_DATA_HOME set to decoy
+PATH=$FIXTURE/home/.local/share/fnm/aliases/default/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+$FIXTURE/home/.local/share/fnm/aliases/default/bin/node
+v26.12.1
+### target, with host Linux Homebrew filtered out (isolates fnm slot)
+PATH=$FIXTURE/home/.local/share/fnm/aliases/default/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+$FIXTURE/home/.local/share/fnm/aliases/default/bin/node
+v26.12.1
+
+### target: fnm dir present but no default alias -> no fnm entry
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node: NOT FOUND
