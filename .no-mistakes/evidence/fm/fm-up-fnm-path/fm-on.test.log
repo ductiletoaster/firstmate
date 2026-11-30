@@ -1,8 +1,9 @@
 ok - fm-on --stdin preserves argv, stdin, stdout, stderr, and exit status without shell interpretation
 ok - fm-on defaults the remote command's stdin to /dev/null
-ok - fm-on arms a bounded SSH dead-peer detection window by default (15s x 3 = 45s)
-ok - fm-on's dead-peer detection window is env-overridable
-ok - fm-on rejects invalid dead-peer settings before launching ssh
+ok - fm-on arms bounded SSH connect and dead-peer detection windows by default (connect=15s, dead-peer=15s x 3 = 45s)
+ok - fm-on's connect timeout and dead-peer detection windows are env-overridable
+ok - fm-on rejects invalid connect timeout and dead-peer settings before launching ssh
+ok - fm-on fails fast within bounded connect timeout against a silent loopback peer
 ok - the fixed entrypoint runs every command in the worker's explicit environment
 ok - the entrypoint composes a deduplicated discovered child PATH (kept 2 existing, omitted 10 absent)
 ok - read-only doctor inspects worker gaps over plain SSH without repair
@@ -17,7 +18,5 @@ ok - the fixed entrypoint refuses incompatible protocols and unsafe roots
 ok - ambiguous aliases refuse while exact secondmate ids remain routable
 ok - unreachable and ambiguous transport failures are surfaced without retry
 ALL TESTS PASSED
-
-real	0m16.996s
-user	0m2.145s
-sys	0m3.720s
+bash tests/fm-on.test.sh  3.62s user 8.13s system 22% cpu 51.397 total
+fmon rc=0

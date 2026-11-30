@@ -1,0 +1,24 @@
+== composed operator PATH (account home=/var/folders/1c/ft160xld787dzk2t3vdtrx0r0000gp/T//fm-fnm-live.len71y/home)
+~/.local/share/fnm/aliases/default/bin
+~/.nvm/versions/node/v18.0.0/bin
+/opt/homebrew/bin
+/usr/local/bin
+/usr/bin
+/bin
+/usr/sbin
+/sbin
+== fmtool resolves via composed PATH:
+~/.local/share/fnm/aliases/default/bin/fmtool
+fmtool from ~/.local/share/fnm/node-versions/v22.1.0/installation/bin
+== othertool (non-default fnm version) on PATH?
+not on PATH (expected; needs --fix wrapper)
+== manager discovery for othertool:
+~/.local/share/fnm/node-versions/v20.5.0/installation/bin/othertool
+== adversarial: remove fnm default alias
+fmtool from ~/.nvm/versions/node/v18.0.0/bin
+== adversarial: legacy ~/.fnm only
+fmtool from ~/.fnm/node-versions/v21.0.0/installation/bin
+== (first-run 'no fnm' check discarded: driver tmpdir name contained 'fnm'; re-run below)
+== adversarial: account with no fnm directory
+no fnm entry in composed PATH (ok)
+== Linux Homebrew present on host: no; in composed PATH: no (absent dir must not be added)

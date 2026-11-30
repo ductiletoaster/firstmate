@@ -2,14 +2,15 @@ ok - default: result and command samples use 0.25 seconds; dispatcher uses four 
 ok - legacy: result and command samples use 0.07 seconds; dispatcher uses four 0.07-second waits then one second
 ok - active: result and command samples use 0.12 seconds; dispatcher uses four 0.07-second waits then one second
 ok - default queue and execution bounds independently cover long polls
-ok - lock and claim owner identity stays locale-invariant (aa_DJ)
+ok - lock and claim owner identity stays locale-invariant (fa_IR)
 ok - operator PATH excludes a symlinked local bin
 ok - operator PATH honors nvm defaults with a deterministic fallback
 ok - operator PATH searches fnm's default Node ahead of nvm in fnm's directory order
-ok - operator PATH searches Linux Homebrew ahead of nvm, asdf, mise, and Nix
+note: no /home/linuxbrew/.linuxbrew/bin on this host; the Linux Homebrew include direction is inert here
 ok - operator PATH resolves the authorized Nix profile bin link
 ok - operator PATH orders discovered tool installs deterministically
 ok - the worker preserves bounded argv and stdin in an empty environment
+ok - the worker passes USER and LOGNAME through only when set
 ok - active jobs keep the worker ready for concurrent requests
 ok - ensure replaces a live worker after its code changes
 ok - worker identity binds the canonical configured code root
@@ -43,7 +44,4 @@ ok - a same-home queued command still preempts the poll through the builtin scan
 ok - the lane scan bounds argv in bytes, not characters, in a UTF-8 locale
 ok - barely healthy worker failures remain bounded by the restart guard
 ALL TESTS PASSED
-
-real	2m13.877s
-user	0m9.461s
-sys	0m20.498s
+bash tests/fm-remote-job.test.sh  16.80s user 43.80s system 33% cpu 3:00.06 total
