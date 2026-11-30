@@ -1,0 +1,19 @@
+== fnm-only account home (~/.local/share/fnm, default -> v22.11.0)
+-- BASE df53ac9f
+PATH=$TMP/home/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node -> /opt/homebrew/bin/node
+manager_tool node -> NOT FOUND
+-- TARGET 787d24e1
+PATH=$TMP/home/.local/bin:$TMP/home/.local/share/fnm/aliases/default/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node -> $TMP/home/.local/share/fnm/aliases/default/bin/node
+manager_tool node -> $TMP/home/.local/share/fnm/node-versions/v22.11.0/installation/bin/node
+
+== adversarial: fnm dir with no default alias
+PATH=$TMP/home/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node -> /opt/homebrew/bin/node
+manager_tool node -> $TMP/home/.local/share/fnm/node-versions/v22.11.0/installation/bin/node
+
+== legacy ~/.fnm only
+PATH=$TMP/home/.local/bin:$TMP/home/.fnm/aliases/default/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+node -> $TMP/home/.fnm/aliases/default/bin/node
+manager_tool node -> $TMP/home/.fnm/node-versions/v20.0.0/installation/bin/node
